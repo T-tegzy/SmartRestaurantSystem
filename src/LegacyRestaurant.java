@@ -8,12 +8,22 @@ public class LegacyRestaurant {
     
     public LegacyRestaurant() {
         // Food items and Prices
-        menuItems.add("Burger");
-        menuPrices.add(50);
-        menuItems.add("Pizza");
-        menuPrices.add(100);
+        menuItems.add("Burger Meal");
+        menuPrices.add(65);
+        menuItems.add("Chicken and Chips");
+        menuPrices.add(45);
+        menuItems.add("Hot Dog and Fries");
+        menuPrices.add(40);
         menuItems.add("Coke");
-        menuPrices.add(20);
+        menuPrices.add(5);
+        menuItems.add("Pepsi");
+        menuPrices.add(5);
+        menuItems.add("Fanta");
+        menuPrices.add(5);
+        menuItems.add("Sprite");
+        menuPrices.add(5);
+        menuItems.add("Water");
+        menuPrices.add(5);
     }
 
     public void showMenu() {
@@ -51,7 +61,9 @@ public class LegacyRestaurant {
         
         System.out.println("Order summary:");
         for (String item : orders) System.out.println("- " + item);
-        System.out.println("Total price: $" + total);
+        System.out.println("Total price: £" + total);
+        
+        scanner.close();
     }
 
     public static void main(String[] args) {
