@@ -1,3 +1,4 @@
+
 public class SeasonalDiscount implements DiscountStrategy {
     
     @Override

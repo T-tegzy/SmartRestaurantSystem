@@ -1,9 +1,21 @@
+import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+public static void main(String[] args) {
 
-    public static void main(String[] args) {
+    System.out.println("Testing database connection...");
+
+    Connection conn = DatabaseConnection.connect();
+
+    if (conn == null) {
+        System.out.println("❌ Database NOT connected.");
+    } else {
+        System.out.println("✅ Database connected successfully.");
+    }
+
+
 
         MenuManager menuManager = MenuManager.getInstance();
 
@@ -32,56 +44,55 @@ public class Main {
 
         menuManager.showMenu();
 
-        Scanner scanner = new Scanner(System.in);
-        ArrayList<Integer> selectedItems = new ArrayList<>();
-        
-        System.out.println("\nEnter menu numbers to order (0 to finish):");
-        while (true) {
-            int choice = scanner.nextInt();
-            if (choice == 0) break;
-            if (choice < 1 || choice > menuManager.getMenuItems().size()) {
-                System.out.println("Invalid choice! Try again.");
-                continue;
+        try (Scanner scanner = new Scanner(System.in)) {
+            ArrayList<Integer> selectedItems = new ArrayList<>();
+            
+            System.out.println("\nEnter menu numbers to order (0 to finish):");
+            while (true) {
+                int choice = scanner.nextInt();
+                if (choice == 0) break;
+                if (choice < 1 || choice > menuManager.getMenuItems().size()) {
+                    System.out.println("Invalid choice! Try again.");
+                    continue;
+                }
+                selectedItems.add(choice);
+                System.out.println("Added item " + choice + ". Enter another (0 to finish):");
             }
-            selectedItems.add(choice);
-            System.out.println("Added item " + choice + ". Enter another (0 to finish):");
+            
+            int[] orderArray = selectedItems.stream().mapToInt(i -> i).toArray();
+
+            OrderFacade orderFacade = new OrderFacade();
+            Order order = orderFacade.placeOrder(orderArray);
+
+            order.addObserver(new KitchenDisplay());
+            order.addObserver(new BillingSystem());
+
+            OrderInvoker invoker = new OrderInvoker();
+
+            // Ask if user wants discount
+            System.out.println("\nApply discount? (yes/no):");
+            String discountResponse = scanner.next();
+            
+            OrderCommand discountCommand;
+            if (discountResponse.equalsIgnoreCase("yes")) {
+                discountCommand = new ApplyDiscountCommand(order, new SeasonalDiscount());
+            } else {
+                discountCommand = new ApplyDiscountCommand(order, new NoDiscount());
+            }
+            
+            invoker.executeCommand(discountCommand);
+
+            // Ask if user wants to cancel the order
+            System.out.println("\nDo you want to cancel this order? (yes/no):");
+            String response = scanner.next();
+            
+            if (response.equalsIgnoreCase("yes")) {
+                OrderCommand cancelCommand = new CancelOrderCommand();
+                invoker.executeCommand(cancelCommand);
+            } else {
+                System.out.println("Order confirmed!");
+                order.showOrder();
+            }
         }
-        
-        int[] orderArray = selectedItems.stream().mapToInt(i -> i).toArray();
-
-        OrderFacade orderFacade = new OrderFacade();
-        Order order = orderFacade.placeOrder(orderArray);
-
-        order.addObserver(new KitchenDisplay());
-        order.addObserver(new BillingSystem());
-
-        OrderInvoker invoker = new OrderInvoker();
-
-        // Ask if user wants discount
-        System.out.println("\nApply discount? (yes/no):");
-        String discountResponse = scanner.next();
-        
-        OrderCommand discountCommand;
-        if (discountResponse.equalsIgnoreCase("yes")) {
-            discountCommand = new ApplyDiscountCommand(order, new SeasonalDiscount());
-        } else {
-            discountCommand = new ApplyDiscountCommand(order, new NoDiscount());
-        }
-        
-        invoker.executeCommand(discountCommand);
-
-        // Ask if user wants to cancel the order
-        System.out.println("\nDo you want to cancel this order? (yes/no):");
-        String response = scanner.next();
-        
-        if (response.equalsIgnoreCase("yes")) {
-            OrderCommand cancelCommand = new CancelOrderCommand();
-            invoker.executeCommand(cancelCommand);
-        } else {
-            System.out.println("Order confirmed!");
-            order.showOrder();
-        }
-        
-        scanner.close();
     }
 }

@@ -1,3 +1,4 @@
+
 public abstract class MenuComponent {
 
     public String getName() {

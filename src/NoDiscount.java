@@ -1,3 +1,4 @@
+
 public class NoDiscount implements DiscountStrategy {
     
     @Override

@@ -1,3 +1,5 @@
+
+
 public class KitchenDisplay implements OrderObserver {
 
     @Override

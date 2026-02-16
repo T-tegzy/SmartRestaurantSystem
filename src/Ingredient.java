@@ -1,3 +1,4 @@
+
 public class Ingredient extends MenuComponent {
 
     private final String name;
