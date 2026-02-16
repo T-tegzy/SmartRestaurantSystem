@@ -1,9 +1,16 @@
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class Order {
 
-    private final  List<MenuItem> items = new ArrayList<>();
+    private final List<MenuItem> items = new ArrayList<>();
+    private DiscountStrategy discountStrategy = new NoDiscount();
+    private final  List<OrderObserver> observers = new ArrayList<>();
+
+    public void setDiscountStrategy(DiscountStrategy discountStrategy) {
+        this.discountStrategy = discountStrategy;
+    }
 
     public void addItem(MenuItem item) {
         items.add(item);
@@ -14,7 +21,7 @@ public class Order {
         for (MenuItem item : items) {
             total += item.getPrice();
         }
-        return total;
+        return discountStrategy.applyDiscount(total);
     }
 
     public void showOrder() {
@@ -22,6 +29,17 @@ public class Order {
         for (MenuItem item : items) {
             System.out.println("- " + item.getName() + " (£" + item.getPrice() + ")");
         }
-        System.out.println("Total: £" + calculateTotal());
+        System.out.println("Total after discount: £" + calculateTotal());
+        notifyObservers();
+    }
+
+    public void addObserver(OrderObserver observer) {
+        observers.add(observer);
+    }
+
+    public void notifyObservers() {
+        for (OrderObserver observer : observers) {
+            observer.update(this);
+        }
     }
 }
