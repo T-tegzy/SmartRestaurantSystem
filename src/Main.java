@@ -1,21 +1,10 @@
-import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
-public static void main(String[] args) {
+    public static void main(String[] args) {
 
-    System.out.println("Testing database connection...");
-
-    Connection conn = DatabaseConnection.connect();
-
-    if (conn == null) {
-        System.out.println("❌ Database NOT connected.");
-    } else {
-        System.out.println("✅ Database connected successfully.");
-    }
-
-
+        DatabaseInitializer.initialize();
 
         MenuManager menuManager = MenuManager.getInstance();
 
@@ -61,6 +50,8 @@ public static void main(String[] args) {
             
             int[] orderArray = selectedItems.stream().mapToInt(i -> i).toArray();
 
+            
+            
             OrderFacade orderFacade = new OrderFacade();
             Order order = orderFacade.placeOrder(orderArray);
 
@@ -92,6 +83,7 @@ public static void main(String[] args) {
             } else {
                 System.out.println("Order confirmed!");
                 order.showOrder();
+                DatabaseConnection.insertOrder(order.calculateTotal());
             }
         }
     }

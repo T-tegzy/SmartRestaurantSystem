@@ -1,19 +1,73 @@
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
 
-    private static final String URL = "jdbc:sqlite:SMARTRESTAURANT.db";
+    private static final String URL = "jdbc:sqlite:smartrestaurant.db";
+    private static Connection connection = null;
 
     public static Connection connect() {
         try {
-            Connection conn = DriverManager.getConnection(URL);
-            System.out.println("Connected to SQLite database.");
-            return conn;
+            if (connection == null || connection.isClosed()) {
+                connection = DriverManager.getConnection(URL);
+                System.out.println("Connected to SQLite database.");
+            }
+            return connection;
+
         } catch (SQLException e) {
             System.out.println("Connection failed: " + e.getMessage());
             return null;
+        }
+    }
+
+    public static Connection getConnection() throws SQLException {
+        if (connection == null || connection.isClosed()) {
+            connection = DriverManager.getConnection(URL);
+        }
+        return connection;
+    }
+
+    public static void closeConnection() throws SQLException {
+        if (connection != null && !connection.isClosed()) {
+            connection.close();
+            connection = null;
+        }
+    }
+
+    public static void insertMenuItem(String name, int price) {
+
+        String sql = "INSERT INTO menu(name, price) VALUES(?, ?)";
+
+        try (Connection conn = connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, name);
+            pstmt.setInt(2, price);
+            pstmt.executeUpdate();
+
+            System.out.println("Saved to database: " + name);
+
+        } catch (Exception e) {
+            System.out.println("Insert failed: " + e.getMessage());
+        }
+    }
+
+    public static void insertOrder(int total) {
+
+        String sql = "INSERT INTO orders(total) VALUES(?)";
+
+        try (Connection conn = connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setInt(1, total);
+            pstmt.executeUpdate();
+
+            System.out.println("Order saved to database.");
+
+        } catch (Exception e) {
+            System.out.println("Order insert failed: " + e.getMessage());
         }
     }
 }

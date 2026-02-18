@@ -34,36 +34,35 @@ public class LegacyRestaurant {
     }
 
     public void takeOrder() {
-        Scanner scanner = new Scanner(System.in);
-        ArrayList<String> orders = new ArrayList<>();
-        ArrayList<Integer> orderPrices = new ArrayList<>();
-        
-        while (true) {
-            System.out.println("Enter menu number to order (0 to finish):");
-            int choice = scanner.nextInt();
-            if (choice == 0) break;
-            if (choice < 1 || choice > menuItems.size()) {
-                System.out.println("Invalid choice!");
-                continue;
+        try (Scanner scanner = new Scanner(System.in)) {
+            ArrayList<String> orders = new ArrayList<>();
+            ArrayList<Integer> orderPrices = new ArrayList<>();
+            
+            while (true) {
+                System.out.println("Enter menu number to order (0 to finish):");
+                int choice = scanner.nextInt();
+                if (choice == 0) break;
+                if (choice < 1 || choice > menuItems.size()) {
+                    System.out.println("Invalid choice!");
+                    continue;
+                }
+                orders.add(menuItems.get(choice-1));
+                orderPrices.add(menuPrices.get(choice-1));
             }
-            orders.add(menuItems.get(choice-1));
-            orderPrices.add(menuPrices.get(choice-1));
+            
+            int total = 0;
+            for (int price : orderPrices) total += price;
+            
+            System.out.println("Apply discount? (yes/no):");
+            String discount = scanner.next();
+            if (discount.equalsIgnoreCase("yes")) {
+                total = total - (total / 10); // 10% discount
+            }
+            
+            System.out.println("Order summary:");
+            for (String item : orders) System.out.println("- " + item);
+            System.out.println("Total price: £" + total);
         }
-        
-        int total = 0;
-        for (int price : orderPrices) total += price;
-        
-        System.out.println("Apply discount? (yes/no):");
-        String discount = scanner.next();
-        if (discount.equalsIgnoreCase("yes")) {
-            total = total - (total / 10); // 10% discount
-        }
-        
-        System.out.println("Order summary:");
-        for (String item : orders) System.out.println("- " + item);
-        System.out.println("Total price: £" + total);
-        
-        scanner.close();
     }
 
     public static void main(String[] args) {
