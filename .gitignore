@@ -1,0 +1,7 @@
+bin/
+javafx-sdk/
+*.class
+.DS_Store
+.vscode/
+*.db
+*.zip
