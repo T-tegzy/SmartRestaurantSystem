@@ -3,7 +3,8 @@ import behavioral.observer.*;
 import behavioral.strategy.*;
 import creational.factory.MenuItemFactory;
 import creational.singleton.MenuManager;
-import database.DatabaseConnection;
+import dao.MenuDAO;
+import dao.OrderDAO;
 import database.DatabaseInitializer;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -42,16 +43,17 @@ public class Main {
         menuManager.addMenuItem(MenuItemFactory.createMenuItem("drink", "Sprite", 5));
         menuManager.addMenuItem(MenuItemFactory.createMenuItem("drink", "Water", 5));
 
-        // Save to database if not already exists
-        if (!DatabaseConnection.menuItemExists("Burger Meal")) {
-            DatabaseConnection.insertMenuItem("Burger Meal", 65);
-            DatabaseConnection.insertMenuItem("Chicken and Chips", 45);
-            DatabaseConnection.insertMenuItem("Hot Dog and Fries", 40);
-            DatabaseConnection.insertMenuItem("Coke", 5);
-            DatabaseConnection.insertMenuItem("Pepsi", 5);
-            DatabaseConnection.insertMenuItem("Fanta", 5);
-            DatabaseConnection.insertMenuItem("Sprite", 5);
-            DatabaseConnection.insertMenuItem("Water", 5);
+        // Save to database if not already exists using DAO
+        MenuDAO menuDAO = new MenuDAO();
+        if (!menuDAO.menuItemExists("Burger Meal")) {
+            menuDAO.saveMenuItem("Burger Meal", 65);
+            menuDAO.saveMenuItem("Chicken and Chips", 45);
+            menuDAO.saveMenuItem("Hot Dog and Fries", 40);
+            menuDAO.saveMenuItem("Coke", 5);
+            menuDAO.saveMenuItem("Pepsi", 5);
+            menuDAO.saveMenuItem("Fanta", 5);
+            menuDAO.saveMenuItem("Sprite", 5);
+            menuDAO.saveMenuItem("Water", 5);
         }
 
         menuManager.showMenu();
@@ -106,7 +108,8 @@ public class Main {
             } else {
                 System.out.println("Order confirmed!");
                 order.showOrder();
-                DatabaseConnection.insertOrder(order.calculateTotal());
+                OrderDAO orderDAO = new OrderDAO();
+                orderDAO.saveOrder(order.calculateTotal());
             }
         }
     }
