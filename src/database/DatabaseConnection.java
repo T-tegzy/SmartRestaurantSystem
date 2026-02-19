@@ -1,3 +1,5 @@
+package database;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -47,10 +49,10 @@ public class DatabaseConnection {
             pstmt.setInt(2, price);
             pstmt.executeUpdate();
 
-            System.out.println("Saved to database: " + name);
+            System.out.println("Menu item saved to database: " + name);
 
         } catch (Exception e) {
-            System.out.println("Insert failed: " + e.getMessage());
+            System.out.println("Insert menu item failed: " + e.getMessage());
         }
     }
 
@@ -69,5 +71,23 @@ public class DatabaseConnection {
         } catch (Exception e) {
             System.out.println("Order insert failed: " + e.getMessage());
         }
+    }
+
+    public static boolean menuItemExists(String name) {
+        String sql = "SELECT COUNT(*) FROM menu WHERE name = ?";
+        
+        try (Connection conn = connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            
+            pstmt.setString(1, name);
+            var rs = pstmt.executeQuery();
+            
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        } catch (Exception e) {
+            System.out.println("Check menu item failed: " + e.getMessage());
+        }
+        return false;
     }
 }

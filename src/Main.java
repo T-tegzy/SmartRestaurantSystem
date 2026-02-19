@@ -1,5 +1,15 @@
+import behavioral.command.*;
+import behavioral.observer.*;
+import behavioral.strategy.*;
+import creational.factory.MenuItemFactory;
+import creational.singleton.MenuManager;
+import database.DatabaseConnection;
+import database.DatabaseInitializer;
 import java.util.ArrayList;
 import java.util.Scanner;
+import model.*;
+import structural.composite.*;
+import structural.facade.OrderFacade;
 
 public class Main {
     public static void main(String[] args) {
@@ -22,6 +32,7 @@ public class Main {
         hotDogAndFriesMeal.add(new Ingredient("Fries", 10));
         hotDogAndFriesMeal.add(new Ingredient("Ketchup", 5));
 
+        // Add to in-memory menu
         menuManager.addMenuItem(new Meal(burgerMeal.getName(), burgerMeal.getPrice()));
         menuManager.addMenuItem(new Meal(chickenAndChipsMeal.getName(), chickenAndChipsMeal.getPrice()));
         menuManager.addMenuItem(new Meal(hotDogAndFriesMeal.getName(), hotDogAndFriesMeal.getPrice()));
@@ -30,6 +41,18 @@ public class Main {
         menuManager.addMenuItem(MenuItemFactory.createMenuItem("drink", "Fanta", 5));
         menuManager.addMenuItem(MenuItemFactory.createMenuItem("drink", "Sprite", 5));
         menuManager.addMenuItem(MenuItemFactory.createMenuItem("drink", "Water", 5));
+
+        // Save to database if not already exists
+        if (!DatabaseConnection.menuItemExists("Burger Meal")) {
+            DatabaseConnection.insertMenuItem("Burger Meal", 65);
+            DatabaseConnection.insertMenuItem("Chicken and Chips", 45);
+            DatabaseConnection.insertMenuItem("Hot Dog and Fries", 40);
+            DatabaseConnection.insertMenuItem("Coke", 5);
+            DatabaseConnection.insertMenuItem("Pepsi", 5);
+            DatabaseConnection.insertMenuItem("Fanta", 5);
+            DatabaseConnection.insertMenuItem("Sprite", 5);
+            DatabaseConnection.insertMenuItem("Water", 5);
+        }
 
         menuManager.showMenu();
 
