@@ -1,7 +1,9 @@
 bin/
 javafx-sdk/
+javafx-sdk-21/
 *.class
 .DS_Store
 .vscode/
 *.db
 *.zip
+javafx.zip

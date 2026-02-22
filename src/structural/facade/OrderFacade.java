@@ -1,7 +1,9 @@
 package structural.facade;
 
 import creational.singleton.MenuManager;
-import model.*;
+import model.Meal;
+import model.MenuItem;
+import model.Order;
 
 public class OrderFacade {
 
@@ -20,6 +22,14 @@ public class OrderFacade {
             order.addItem(item);
         }
 
+        return order;
+    }
+
+    public Order placeOrderFromMeals(java.util.List<Meal> meals) {
+        Order order = new Order();
+        for (Meal meal : meals) {
+            order.addItem(meal);
+        }
         return order;
     }
 }

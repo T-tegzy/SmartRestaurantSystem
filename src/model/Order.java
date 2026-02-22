@@ -1,10 +1,11 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import behavioral.observer.OrderObserver;
 import behavioral.strategy.DiscountStrategy;
 import behavioral.strategy.NoDiscount;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Order {
 
@@ -57,5 +58,22 @@ public class Order {
         for (OrderObserver observer : observers) {
             observer.update(this);
         }
+    }
+
+    public int getTotal() {
+        return calculateTotal();
+    }
+
+    public String getOrderSummary() {
+        StringBuilder summary = new StringBuilder();
+        for (MenuItem item : items) {
+            summary.append("- ").append(item.getName())
+                   .append(" (£").append(item.getPrice()).append(")\n");
+        }
+        return summary.toString();
+    }
+
+    public List<MenuItem> getItems() {
+        return new ArrayList<>(items);
     }
 }

@@ -12,4 +12,9 @@ public abstract class MenuItem {
     public int getPrice() {
         return price;
     }
+
+    @Override
+    public String toString() {
+        return name + " - £" + price;
+    }
 }
