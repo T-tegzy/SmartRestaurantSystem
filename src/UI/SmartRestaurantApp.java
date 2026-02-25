@@ -1,10 +1,15 @@
 package UI;
 
-import creational.factory.MenuItemFactory;
+import java.util.List;
+
 import creational.singleton.MenuManager;
+import dao.MenuDAO;
 import database.DatabaseInitializer;
 import javafx.application.Application;
 import javafx.stage.Stage;
+import model.Drink;
+import model.Meal;
+import model.MenuItem;
 
 public class SmartRestaurantApp extends Application {
 
@@ -14,7 +19,7 @@ public class SmartRestaurantApp extends Application {
         // Initialize database
         DatabaseInitializer.initialize();
         
-        // Load sample menu items
+        // Load menu items from database
         initializeMenuItems();
 
         DashboardView dashboard = new DashboardView(primaryStage);
@@ -25,17 +30,26 @@ public class SmartRestaurantApp extends Application {
     }
     
     private void initializeMenuItems() {
+        MenuDAO dao = new MenuDAO();
         MenuManager manager = MenuManager.getInstance();
-        
-        // Add sample menu items
-        manager.addMenuItem(MenuItemFactory.createMenuItem("meal", "Burger Meal", 65));
-        manager.addMenuItem(MenuItemFactory.createMenuItem("meal", "Chicken and Chips", 45));
-        manager.addMenuItem(MenuItemFactory.createMenuItem("meal", "Hot Dog and Fries", 40));
-        manager.addMenuItem(MenuItemFactory.createMenuItem("drink", "Coke", 5));
-        manager.addMenuItem(MenuItemFactory.createMenuItem("drink", "Pepsi", 5));
-        manager.addMenuItem(MenuItemFactory.createMenuItem("drink", "Fanta", 5));
-        manager.addMenuItem(MenuItemFactory.createMenuItem("drink", "Sprite", 5));
-        manager.addMenuItem(MenuItemFactory.createMenuItem("drink", "Water", 5));
+
+        List<MenuItem> itemsFromDB = dao.getAllMenuItems();
+
+        if (itemsFromDB.isEmpty()) {
+            dao.insertMeal(new Meal("Burger Meal", 65));
+            dao.insertMeal(new Meal("Chicken and Chips", 45));
+            dao.insertDrink(new Drink("Coke", 5));
+            dao.insertDrink(new Drink("Pepsi", 5));
+            dao.insertDrink(new Drink("Fanta", 5));
+            dao.insertDrink(new Drink("Sprite", 5));
+            dao.insertDrink(new Drink("Water", 5));
+
+            itemsFromDB = dao.getAllMenuItems();
+        }
+
+        for (MenuItem item : itemsFromDB) {
+            manager.addMenuItem(item);
+        }
     }
 
     public static void main(String[] args) {

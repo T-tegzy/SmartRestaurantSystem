@@ -1,15 +1,23 @@
-import behavioral.command.*;
-import behavioral.observer.*;
-import behavioral.strategy.*;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+import behavioral.command.ApplyDiscountCommand;
+import behavioral.command.CancelOrderCommand;
+import behavioral.command.OrderCommand;
+import behavioral.command.OrderInvoker;
+import behavioral.observer.BillingSystem;
+import behavioral.observer.KitchenDisplay;
+import behavioral.strategy.NoDiscount;
+import behavioral.strategy.SeasonalDiscount;
 import creational.factory.MenuItemFactory;
 import creational.singleton.MenuManager;
 import dao.MenuDAO;
 import dao.OrderDAO;
 import database.DatabaseInitializer;
-import java.util.ArrayList;
-import java.util.Scanner;
-import model.*;
-import structural.composite.*;
+import model.Meal;
+import model.Order;
+import structural.composite.CompositeMeal;
+import structural.composite.Ingredient;
 import structural.facade.OrderFacade;
 
 public class Main {
@@ -33,7 +41,7 @@ public class Main {
         hotDogAndFriesMeal.add(new Ingredient("Fries", 10));
         hotDogAndFriesMeal.add(new Ingredient("Ketchup", 5));
 
-        // Add to in-memory menu
+        // Add to menu memory
         menuManager.addMenuItem(new Meal(burgerMeal.getName(), burgerMeal.getPrice()));
         menuManager.addMenuItem(new Meal(chickenAndChipsMeal.getName(), chickenAndChipsMeal.getPrice()));
         menuManager.addMenuItem(new Meal(hotDogAndFriesMeal.getName(), hotDogAndFriesMeal.getPrice()));
@@ -46,14 +54,14 @@ public class Main {
         // Save to database if not already exists using DAO
         MenuDAO menuDAO = new MenuDAO();
         if (!menuDAO.menuItemExists("Burger Meal")) {
-            menuDAO.saveMenuItem("Burger Meal", 65);
-            menuDAO.saveMenuItem("Chicken and Chips", 45);
-            menuDAO.saveMenuItem("Hot Dog and Fries", 40);
-            menuDAO.saveMenuItem("Coke", 5);
-            menuDAO.saveMenuItem("Pepsi", 5);
-            menuDAO.saveMenuItem("Fanta", 5);
-            menuDAO.saveMenuItem("Sprite", 5);
-            menuDAO.saveMenuItem("Water", 5);
+            menuDAO.saveMenuItem("Burger Meal", 65, "meal");
+            menuDAO.saveMenuItem("Chicken and Chips", 45, "meal");
+            menuDAO.saveMenuItem("Hot Dog and Fries", 40, "meal");
+            menuDAO.saveMenuItem("Coke", 5, "drink");
+            menuDAO.saveMenuItem("Pepsi", 5, "drink");
+            menuDAO.saveMenuItem("Fanta", 5, "drink");
+            menuDAO.saveMenuItem("Sprite", 5, "drink");
+            menuDAO.saveMenuItem("Water", 5, "drink");
         }
 
         menuManager.showMenu();
@@ -109,7 +117,7 @@ public class Main {
                 System.out.println("Order confirmed!");
                 order.showOrder();
                 OrderDAO orderDAO = new OrderDAO();
-                orderDAO.saveOrder(order.calculateTotal());
+                orderDAO.saveOrder(order);
             }
         }
     }

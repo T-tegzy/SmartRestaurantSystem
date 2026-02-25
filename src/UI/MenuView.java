@@ -1,6 +1,7 @@
 package UI;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import creational.singleton.MenuManager;
 import javafx.geometry.Pos;
@@ -10,6 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import model.Drink;
 import model.MenuItem;
         
 public class MenuView {
@@ -25,12 +27,32 @@ public class MenuView {
             Label title = new Label("Restaurant Menu");
             title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
     
-            ListView<MenuItem> menuList = new ListView<>();
-            menuList.getSelectionModel().setSelectionMode(javafx.scene.control.SelectionMode.MULTIPLE);
-    
-            // Get menu items from your existing Singleton
-            List<MenuItem> meals = MenuManager.getInstance().getMenuItems();
-            menuList.getItems().addAll(meals);
+            // Get menu items and separate by type
+            List<MenuItem> allItems = MenuManager.getInstance().getMenuItems();
+            List<MenuItem> meals = allItems.stream()
+                .filter(item -> !(item instanceof Drink))
+                .collect(Collectors.toList());
+            List<MenuItem> drinks = allItems.stream()
+                .filter(item -> item instanceof Drink)
+                .collect(Collectors.toList());
+
+            // Meals Section
+            Label mealsLabel = new Label("Meals:");
+            mealsLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+
+            ListView<MenuItem> mealsListView = new ListView<>();
+            mealsListView.getSelectionModel().setSelectionMode(javafx.scene.control.SelectionMode.MULTIPLE);
+            mealsListView.getItems().addAll(meals);
+            mealsListView.setPrefHeight(150);
+
+            // Drinks Section
+            Label drinksLabel = new Label("Drinks:");
+            drinksLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+
+            ListView<MenuItem> drinksListView = new ListView<>();
+            drinksListView.getSelectionModel().setSelectionMode(javafx.scene.control.SelectionMode.MULTIPLE);
+            drinksListView.getItems().addAll(drinks);
+            drinksListView.setPrefHeight(150);
     
             Button backButton = new Button("Back to Dashboard");
             Button orderButton = new Button("Place Order");
@@ -40,9 +62,9 @@ public class MenuView {
     
             VBox layout = new VBox(15);
             layout.setAlignment(Pos.CENTER);
-            layout.getChildren().addAll(title, menuList, orderButton, backButton);
+            layout.getChildren().addAll(title, mealsLabel, mealsListView, drinksLabel, drinksListView, orderButton, backButton);
     
-            Scene scene = new Scene(layout, 600, 450);
+            Scene scene = new Scene(layout, 600, 600);
     
             // Navigation
             backButton.setOnAction(e -> {
@@ -51,12 +73,15 @@ public class MenuView {
             });
     
             orderButton.setOnAction(e -> {
-                List<MenuItem> selectedItems = menuList.getSelectionModel().getSelectedItems();
+                List<MenuItem> selectedItems = new java.util.ArrayList<>();
+                selectedItems.addAll(mealsListView.getSelectionModel().getSelectedItems());
+                selectedItems.addAll(drinksListView.getSelectionModel().getSelectedItems());
+                
                 if (selectedItems.isEmpty()) {
                     // Show error - no items selected
                     return;
                 }
-                OrderView orderView = new OrderView(stage, new java.util.ArrayList<>(selectedItems));
+                OrderView orderView = new OrderView(stage, selectedItems);
                 stage.setScene(orderView.getScene());
             });
     

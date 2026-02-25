@@ -1,5 +1,6 @@
 package UI;
 
+import dao.OrderDAO;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -71,9 +72,22 @@ public class PaymentView {
         confirmButton.setOnAction(e -> {
             RadioButton selected = (RadioButton) paymentGroup.getSelectedToggle();
             String paymentMethod = selected.getText();
-            resultLabel.setText("Payment successful via " + paymentMethod + "!\nThank you for your order.");
             
-            // After 2 seconds, go back to dashboard
+            // Notify observers
+            order.notifyObservers();
+            
+            // Save to database
+            OrderDAO orderDAO = new OrderDAO();
+            orderDAO.saveOrder(order);
+
+            // Show success message
+            resultLabel.setText("Payment successful via " + paymentMethod + "!\nOrder saved. Returning to dashboard...");
+            
+            System.out.println("Payment successful and order saved!");
+            System.out.println("Order Summary: " + order.getOrderSummary());
+            System.out.println("Total: £" + order.getTotal());
+
+            // Delay before returning to dashboard
             new java.util.Timer().schedule(
                 new java.util.TimerTask() {
                     @Override

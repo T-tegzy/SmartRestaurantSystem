@@ -87,6 +87,10 @@ public class OrderView {
                 : new NoDiscount();
             order.applyDiscount(discount);
             
+            // Add observers
+            order.addObserver(new behavioral.observer.KitchenDisplay());
+            order.addObserver(new behavioral.observer.BillingSystem());
+            
             PaymentView paymentView = new PaymentView(stage, order);
             stage.setScene(paymentView.getScene());
         });
