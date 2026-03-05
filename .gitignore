@@ -7,3 +7,5 @@ javafx-sdk-21/
 *.db
 *.zip
 javafx.zip
+target/
+DS_Store
