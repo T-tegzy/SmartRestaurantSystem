@@ -1,17 +1,23 @@
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
+package com.restaurant;
 
-import creational.singleton.MenuManager;
-import creational.factory.MenuItemFactory;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import behavioral.strategy.DiscountStrategy;
 import behavioral.strategy.PercentageDiscount;
+import creational.factory.MenuItemFactory;
+import creational.singleton.MenuManager;
+import dao.MenuDAO;
+import model.MenuItem;
 import structural.composite.CompositeMeal;
 import structural.composite.Ingredient;
-import model.MenuItem;
-import dao.MenuDAO;
-import java.sql.*;
-import java.util.List;
 
 public class SmartRestaurantTest {
 
@@ -50,8 +56,8 @@ public class SmartRestaurantTest {
     @Test
     void percentageDiscountShouldApplyCorrectly() {
         DiscountStrategy strategy = new PercentageDiscount(10);
-        double result = strategy.applyDiscount(200);
-        assertEquals(180, result, 0.001);
+        int result = strategy.applyDiscount(200);
+        assertEquals(180, result);
     }
 
     @Test
@@ -59,7 +65,7 @@ public class SmartRestaurantTest {
         CompositeMeal combo = new CompositeMeal("Combo");
         combo.add(new Ingredient("Burger", 50));
         combo.add(new Ingredient("Drink", 10));
-        assertEquals(60, combo.getPrice(), 0.001);
+        assertEquals(60, combo.getPrice());
     }
 
     @Test
@@ -70,6 +76,6 @@ public class SmartRestaurantTest {
 
         assertEquals(1, items.size());
         assertEquals("Burger Meal1", items.get(0).getName());
-        assertEquals(65, items.get(0).getPrice(), 0.001);
+        assertEquals(65, items.get(0).getPrice());
     }
 }
