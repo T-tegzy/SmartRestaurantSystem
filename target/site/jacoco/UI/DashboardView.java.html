@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DashboardView.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SmartRestaurantSystem</a> &gt; <a href="index.source.html" class="el_package">UI</a> &gt; <span class="el_source">DashboardView.java</span></div><h1>DashboardView.java</h1><pre class="source lang-java linenums"><span class="nc" id="L1">package UI;</span>
+
+import dao.OrderDAO;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import java.util.List;
+
+
+public class DashboardView {
+
+    private final  Stage stage;
+
+<span class="nc" id="L18">    public DashboardView(Stage stage) {</span>
+<span class="nc" id="L19">        this.stage = stage;</span>
+<span class="nc" id="L20">    }</span>
+
+    public Scene getScene() {
+
+<span class="nc" id="L24">        Label title = new Label(&quot;Dashboard&quot;);</span>
+<span class="nc" id="L25">        title.setStyle(&quot;-fx-font-size: 20px; -fx-font-weight: bold;&quot;);</span>
+
+<span class="nc" id="L27">        Button menuButton = new Button(&quot;Menu&quot;);</span>
+<span class="nc" id="L28">        Button ordersButton = new Button(&quot;Cart&quot;);</span>
+<span class="nc" id="L29">        Button exitButton = new Button(&quot;Exit&quot;);</span>
+
+<span class="nc" id="L31">        menuButton.setPrefWidth(200);</span>
+<span class="nc" id="L32">        ordersButton.setPrefWidth(200);</span>
+<span class="nc" id="L33">        exitButton.setPrefWidth(200);</span>
+
+<span class="nc" id="L35">        VBox layout = new VBox(20);</span>
+<span class="nc" id="L36">        layout.setAlignment(Pos.CENTER  );</span>
+<span class="nc" id="L37">        layout.getChildren().addAll(title, menuButton, ordersButton, exitButton);</span>
+
+<span class="nc" id="L39">        Scene scene = new Scene(layout, 600, 400);</span>
+
+        // Navigation
+<span class="nc" id="L42">        menuButton.setOnAction(e -&gt; {</span>
+<span class="nc" id="L43">            MenuView menu = new MenuView(stage);</span>
+<span class="nc" id="L44">            stage.setScene(menu.getScene());</span>
+<span class="nc" id="L45">        });</span>
+<span class="nc" id="L46">        ordersButton.setOnAction(e -&gt; {</span>
+            // Fetch and display orders from database
+<span class="nc" id="L48">            OrderDAO orderDAO = new OrderDAO();</span>
+<span class="nc" id="L49">            List&lt;String&gt; orders = orderDAO.getAllOrders();</span>
+
+            // Create orders view
+<span class="nc" id="L52">            VBox ordersContainer = new VBox(15);</span>
+<span class="nc" id="L53">            ordersContainer.setStyle(&quot;-fx-padding: 10; -fx-border-color: #e0e0e0; -fx-border-width: 1;&quot;);</span>
+<span class="nc" id="L54">            ordersContainer.setAlignment(Pos.TOP_CENTER);</span>
+
+<span class="nc bnc" id="L56" title="All 2 branches missed.">            if (orders.isEmpty()) {</span>
+<span class="nc" id="L57">                Label noOrdersLabel = new Label(&quot;No orders found.&quot;);</span>
+<span class="nc" id="L58">                noOrdersLabel.setStyle(&quot;-fx-font-size: 14px;&quot;);</span>
+<span class="nc" id="L59">                ordersContainer.getChildren().add(noOrdersLabel);</span>
+<span class="nc" id="L60">            } else {</span>
+<span class="nc bnc" id="L61" title="All 2 branches missed.">                for (String order : orders) {</span>
+<span class="nc" id="L62">                    Label orderLabel = new Label(order);</span>
+<span class="nc" id="L63">                    orderLabel.setStyle(&quot;-fx-font-size: 12px; -fx-wrap-text: true; -fx-padding: 10;&quot;);</span>
+<span class="nc" id="L64">                    orderLabel.setWrapText(true);</span>
+<span class="nc" id="L65">                    orderLabel.setMinHeight(80);</span>
+<span class="nc" id="L66">                    ordersContainer.getChildren().add(orderLabel);</span>
+<span class="nc" id="L67">                }</span>
+            }
+
+            // Wrap in scroll pane
+<span class="nc" id="L71">            ScrollPane scrollPane = new ScrollPane(ordersContainer);</span>
+<span class="nc" id="L72">            scrollPane.setFitToWidth(true);</span>
+<span class="nc" id="L73">            scrollPane.setPrefHeight(350);</span>
+
+            // Back button
+<span class="nc" id="L76">            Button backButton = new Button(&quot;Back to Dashboard&quot;);</span>
+<span class="nc" id="L77">            backButton.setPrefWidth(200);</span>
+
+<span class="nc" id="L79">            VBox ordersLayout = new VBox(15);</span>
+<span class="nc" id="L80">            ordersLayout.setAlignment(Pos.TOP_CENTER);</span>
+<span class="nc" id="L81">            ordersLayout.setStyle(&quot;-fx-padding: 20;&quot;);</span>
+<span class="nc" id="L82">            ordersLayout.getChildren().addAll(</span>
+<span class="nc" id="L83">                new Label(&quot;Order History&quot;) {{ setStyle(&quot;-fx-font-size: 18px; -fx-font-weight: bold;&quot;); }},</span>
+                scrollPane,
+                backButton
+            );
+
+<span class="nc" id="L88">            Scene ordersScene = new Scene(ordersLayout, 700, 600);</span>
+<span class="nc" id="L89">            backButton.setOnAction(back -&gt; stage.setScene(getScene()));</span>
+<span class="nc" id="L90">            stage.setScene(ordersScene);</span>
+<span class="nc" id="L91">        });</span>
+<span class="nc" id="L92">        exitButton.setOnAction(e -&gt; stage.close());</span>
+
+<span class="nc" id="L94">        return scene;</span>
+    }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -7,15 +7,37 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
 
-    private static final String URL = "jdbc:sqlite:smartrestaurant.db";
+    private static final String DEFAULT_URL = "jdbc:sqlite:smartrestaurant.db";
+    private static final String DB_URL_PROPERTY = "smartrestaurant.db.url";
     private static Connection connection = null;
+    private static String activeUrl = null;
+
+    private static String resolveUrl() {
+        return System.getProperty(DB_URL_PROPERTY, DEFAULT_URL);
+    }
+
+    private static Connection openOrReuseConnection() throws SQLException {
+        String configuredUrl = resolveUrl();
+
+        if (connection == null || connection.isClosed()) {
+            connection = DriverManager.getConnection(configuredUrl);
+            activeUrl = configuredUrl;
+            return connection;
+        }
+
+        if (!configuredUrl.equals(activeUrl)) {
+            connection.close();
+            connection = DriverManager.getConnection(configuredUrl);
+            activeUrl = configuredUrl;
+        }
+
+        return connection;
+    }
 
     public static Connection connect() {
         try {
-            if (connection == null || connection.isClosed()) {
-                connection = DriverManager.getConnection(URL);
-                System.out.println("Connected to SQLite database.");
-            }
+            connection = openOrReuseConnection();
+            System.out.println("Connected to SQLite database.");
             return connection;
 
         } catch (SQLException e) {
@@ -25,16 +47,14 @@ public class DatabaseConnection {
     }
 
     public static Connection getConnection() throws SQLException {
-        if (connection == null || connection.isClosed()) {
-            connection = DriverManager.getConnection(URL);
-        }
-        return connection;
+        return openOrReuseConnection();
     }
 
     public static void closeConnection() throws SQLException {
         if (connection != null && !connection.isClosed()) {
             connection.close();
             connection = null;
+            activeUrl = null;
         }
     }
 

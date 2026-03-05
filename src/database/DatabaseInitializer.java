@@ -13,7 +13,7 @@ public class DatabaseInitializer {
             String createMenuTable = """
                 CREATE TABLE IF NOT EXISTS menu (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    name TEXT NOT NULL,
+                    name TEXT NOT NULL UNIQUE,
                     price INTEGER NOT NULL,
                     type TEXT NOT NULL DEFAULT 'meal'
                 );

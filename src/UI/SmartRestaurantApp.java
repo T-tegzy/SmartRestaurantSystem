@@ -1,6 +1,8 @@
 package UI;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Set;
 
 import creational.singleton.MenuManager;
 import dao.MenuDAO;
@@ -32,22 +34,57 @@ public class SmartRestaurantApp extends Application {
     private void initializeMenuItems() {
         MenuDAO dao = new MenuDAO();
         MenuManager manager = MenuManager.getInstance();
+        Set<String> defaultMenuNames = Set.of(
+            "Burger Meal",
+            "Hot Dog and Fries",
+            "Chicken and Chips",
+            "Coke",
+            "Pepsi",
+            "Fanta",
+            "Sprite",
+            "Water"
+        );
+
+        // Keep in-memory menu clean when app is reopened
+        manager.getMenuItems().clear();
+
+        // Ensure defaults exist in DB without re-inserting duplicates
+        if (!dao.menuItemExists("Burger Meal")) {
+            dao.insertMeal(new Meal("Burger Meal", 65));
+        }
+        if (!dao.menuItemExists("Hot Dog and Fries")) {
+            dao.insertMeal(new Meal("Hot Dog and Fries", 40));
+        }
+        if (!dao.menuItemExists("Chicken and Chips")) {
+            dao.insertMeal(new Meal("Chicken and Chips", 45));
+        }
+        if (!dao.menuItemExists("Coke")) {
+            dao.insertDrink(new Drink("Coke", 5));
+        }
+        if (!dao.menuItemExists("Pepsi")) {
+            dao.insertDrink(new Drink("Pepsi", 5));
+        }
+        if (!dao.menuItemExists("Fanta")) {
+            dao.insertDrink(new Drink("Fanta", 5));
+        }
+        if (!dao.menuItemExists("Sprite")) {
+            dao.insertDrink(new Drink("Sprite", 5));
+        }
+        if (!dao.menuItemExists("Water")) {
+            dao.insertDrink(new Drink("Water", 5));
+        }
 
         List<MenuItem> itemsFromDB = dao.getAllMenuItems();
 
-        if (itemsFromDB.isEmpty()) {
-            dao.insertMeal(new Meal("Burger Meal", 65));
-            dao.insertMeal(new Meal("Chicken and Chips", 45));
-            dao.insertDrink(new Drink("Coke", 5));
-            dao.insertDrink(new Drink("Pepsi", 5));
-            dao.insertDrink(new Drink("Fanta", 5));
-            dao.insertDrink(new Drink("Sprite", 5));
-            dao.insertDrink(new Drink("Water", 5));
-
-            itemsFromDB = dao.getAllMenuItems();
+        // Show only default menu items once (prevents growth from test/old DB data)
+        LinkedHashMap<String, MenuItem> uniqueDefaults = new LinkedHashMap<>();
+        for (MenuItem item : itemsFromDB) {
+            if (defaultMenuNames.contains(item.getName()) && !uniqueDefaults.containsKey(item.getName())) {
+                uniqueDefaults.put(item.getName(), item);
+            }
         }
 
-        for (MenuItem item : itemsFromDB) {
+        for (MenuItem item : uniqueDefaults.values()) {
             manager.addMenuItem(item);
         }
     }
