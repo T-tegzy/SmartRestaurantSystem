@@ -1,34 +1,197 @@
-Smart Restaurant Order & Inventory System,
+ADVANCED SOFTWARE ENGINEERING (SWE7302) 
 
-Advanced Software Development | Refactoring a Legacy System with Design Patterns
+REFACTORING A LEGACY SYSTEM WITH DESIGN PATTERNS
 
-Project Overview
+SMART RESTAURANT ORDER & INVENTORY SYSTEM,
+
+PROJECT OVERVIEW
+
+A modular restaurant management and digital ordering platform implemented in Java using object-oriented design principles, enterprise architecture patterns, and modern software engineering practices.
+
+The system demonstrates the application of SOLID principles, layered architecture, and multiple design patterns to deliver a scalable and maintainable restaurant management solution.
 
 This project refactors a legacy restaurant management system (LegacyRestaurant.java) into a modern, maintainable, and scalable Smart Restaurant Order & Inventory System using Object-Oriented Principles and Design Patterns.
 
-Original Legacy System Problems:
+ORIGINAL LEGACY SYSTEM PROBLEMS:
 
-Hard-coded menu and discount logic
+1. Hard-coded menu and discount logic
 
-No separation of concerns
+2. No separation of concerns
 
-Difficult to extend or maintain
+3. Difficult to extend or maintain
 
-Refactored Solution:
+This project was developed as part of an MSc Software Engineering architectural design and implementation study.
 
-Modular, extensible architecture,
+PROJECT OBJECTIVE
 
-Implementing design patterns across Creational, Structural, and Behavioral categories
+The Smart Restaurant System was designed to achieve the following architectural goals:
 
-1. Creational Design Pattern
+Maintainability – clear modular structure and low coupling between components
 
-   Factory pattern and Sindleton pattern
+Scalability – architecture capable of supporting increasing numbers of users and transactions
 
-2. Structural Deaign Pattern
+Extensibility – new features can be added without modifying existing system components
 
-   Composite Pattern and Facade Pattern
+Separation of Concerns – presentation, business logic, and persistence layers are strictly separated
 
-3. Behavioural Design Pattern
+These goals were achieved through layered architecture, interface-driven development, and design pattern implementation.
 
-   Strategy Pattern, Observer Pattern and Command Pattern
+DESIGN PATTERNS IMPLEMENTED:
+
+The system demonstrates the use of multiple design patterns across three pattern categories.
+
+1. Creational Design Patterns
+
+   Factory Pattern
+
+   The Factory Pattern centralizes object creation and decouples the client from concrete class implementations.
+
+   Implementation
+
+    Creating different menu item types:
+
+    Meal, Drink
+
+    Benefits
+
+    Supports the Open-Closed Principle
+
+    Simplifies object instantiation
+
+    Enables easy introduction of new menu item types
+
+    Singleton Pattern
+
+    The Singleton Pattern ensures that certain classes have only one instance throughout the application lifecycle.
+
+   Implementation
+
+   Database connection manager
+
+   Benefits
+
+   Prevents multiple database connections
+
+   Centralizes configuration management
+
+   Reduces resource consumption
+
+2. Structural Design Patterns
+
+   Composite Pattern
+
+   The Composite Pattern is used to represent hierarchical menu structures.
+
+   Benefits
+
+   Treats individual items and groups uniformly
+
+   Simplifies menu traversal and management
+
+   Supports recursive menu structures
+
+   Facade Pattern
+
+   The Facade Pattern provides a simplified interface to complex subsystems.
+
+   Implementation
+
+   SmartRestaurantFacade
+
+   Responsibilities
+
+   Coordinate menu retrieval
+
+   Process orders
+
+   Communicate with service and DAO layers
+
+   Benefits
+
+   Reduces coupling between the UI and backend logic
+
+   Simplifies interaction with the system
+
+3. Behavioral Design Patterns
+   
+   Strategy Pattern
+
+   The Strategy Pattern encapsulates interchangeable algorithms.
+
+   Implementation
+
+   Pricing strategies
+
+   Standard pricing
+
+   Discount pricing
+
+   Promotional pricing
+
+   Benefits
+
+   Runtime algorithm selection
+
+   Improved extensibility
+
+   Eliminates complex conditional statements
+
+   Observer Pattern
+
+   The Observer Pattern allows system components to react automatically to events.
+
+   Implementation
+
+   Order status updates notifying:
+
+   Kitchen display
+
+   Customer interface
+
+   Order tracking system
+
+   Benefits
+
+   Loose coupling between components
+
+   Real-time system updates
+
+   Command Pattern
+
+   The Command Pattern encapsulates system operations as objects.
+
+   Implementation
+
+   SubmitOrderCommand
+
+   CancelOrderCommand
+
+   Benefits
+
+   Supports request logging
+
+   Enables command queuing
+
+   Improves action management
+
+DAO PATTERN IMPLEMENTATION
+
+The Data Access Object (DAO) Pattern isolates database access logic from business logic.
+
+Example DAO classes
+
+MenuDAO
+
+OrderDAO
+
+CustomerDAO
+
+Benefits
+
+Improves modularity
+
+Enhances testability
+
+Allows database technology replacement without affecting application logic
+
 
