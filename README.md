@@ -1,14 +1,14 @@
-# 🎓 ADVANCED SOFTWARE ENGINEERING (SWE7302)
+# ADVANCED SOFTWARE ENGINEERING (SWE7302)
+
+
+
+##  REFACTORING A LEGACY SYSTEM WITH DESIGN PATTERNS
+
+###  SMART RESTAURANT ORDER & INVENTORY SYSTEM
 
 ---
 
-## 🔧 REFACTORING A LEGACY SYSTEM WITH DESIGN PATTERNS
-
-### 🍽️ SMART RESTAURANT ORDER & INVENTORY SYSTEM
-
----
-
-## 📋 ## 📋 PROJECT OVERVIEW
+## ##  PROJECT OVERVIEW
 
 A modular restaurant management and digital ordering platform implemented in **Java** using *object-oriented design principles*, *enterprise architecture patterns*, and *modern software engineering practices*.
 
@@ -16,9 +16,9 @@ The system demonstrates the application of **SOLID principles**, **layered archi
 
 This project refactors a legacy restaurant management system `(LegacyRestaurant.java)` into a modern, maintainable, and scalable Smart Restaurant Order & Inventory System using **Object-Oriented Principles** and **Design Patterns**.
 
----
 
-## ⚠️ ORIGINAL LEGACY SYSTEM PROBLEMS
+
+## ORIGINAL LEGACY SYSTEM PROBLEMS
 
 1. **Hard-coded menu and discount logic**
 2. **No separation of concerns**
@@ -28,7 +28,7 @@ This project was developed as part of an **MSc Software Engineering** architectu
 
 ---
 
-## 🎯 ## 🎯 PROJECT OBJECTIVE
+##  PROJECT OBJECTIVE
 
 The Smart Restaurant System was designed to achieve the following architectural goals:
 
@@ -41,9 +41,9 @@ These goals were achieved through **layered architecture**, **interface-driven d
 
 ---
 
-## 🏗️ DESIGN PATTERNS IMPLEMENTED
+##  DESIGN PATTERNS IMPLEMENTED
 
-## 🏗️ DESIGN PATTERNS IMPLEMENTED
+##  DESIGN PATTERNS IMPLEMENTED
 
 The system demonstrates the use of multiple design patterns across three pattern categories.
 
@@ -102,7 +102,7 @@ The Facade Pattern provides a simplified interface to complex subsystems.
 - ✅ Reduces coupling between the UI and backend logic
 - ✅ Simplifies interaction with the system
 
----
+
 
 ### 3️⃣ Behavioral Design Patterns
 
@@ -147,9 +147,9 @@ The Command Pattern encapsulates system operations as objects.
 
 ---
 
-## 💾 DAO PATTERN IMPLEMENTATION
+##  DAO PATTERN IMPLEMENTATION
 
-## 💾 DAO PATTERN IMPLEMENTATION
+##  DAO PATTERN IMPLEMENTATION
 
 The Data Access Object (DAO) Pattern isolates database access logic from business logic.
 
@@ -165,7 +165,7 @@ The Data Access Object (DAO) Pattern isolates database access logic from busines
 
 ---
 
-## 📸 SCREENSHOTS & DEMONSTRATIONS
+##  SCREENSHOTS & DEMONSTRATIONS
 
 This are Screenshots to show the app is running fine
 
@@ -187,7 +187,7 @@ This are Screenshots to show the app is running fine
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 - **Modular Architecture** - Clean separation of concerns
 - **Enterprise Patterns** - Multiple design patterns implemented
