@@ -194,4 +194,29 @@ Enhances testability
 
 Allows database technology replacement without affecting application logic
 
+This are Screenshots to show the app is running fine
+
+1.Screen shot showing the legacy smart restaurant code
+![alt text](image-3.png)
+
+2. Screenshots showing Main.java is running
+
+![alt text](image-2.png)
+
+
+3. Image showing the dashboard,Menu page of the app
+
+![alt text](image.png)
+
+![alt text](image-4.png)
+
+
+4. Screenshot showing the five test are successful
+
+![alt text](image-1.png)
+
+5. Screenshot of Database 
+
+![alt text](image-5.png)
+
 
